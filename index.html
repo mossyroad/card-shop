@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Buy and sell collectible trading cards. Pokémon, Magic, Yu-Gi-Oh, and more. Fast shipping, fair prices.">
+    <title>CardVault - Buy & Sell Collectible Trading Cards</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.95; }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        nav a {
+            margin: 0 1rem;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 500;
+        }
+        nav a:hover { color: #764ba2; }
+        
+        .hero {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        .hero h2 { font-size: 2rem; margin-bottom: 1rem; color: #333; }
+        .hero p { font-size: 1.1rem; color: #666; max-width: 600px; margin: 0 auto 2rem; }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .btn-secondary:hover { background: #667eea; color: white; }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature-card h3 { color: #667eea; margin-bottom: 0.5rem; font-size: 1.3rem; }
+        .feature-icon { font-size: 3rem; margin-bottom: 1rem; }
+        
+        .categories {
+            background: #f8f9fa;
+            padding: 3rem 1rem;
+        }
+        .categories h2 { text-align: center; margin-bottom: 2rem; font-size: 2rem; }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .category-card:hover { transform: translateY(-5px); }
+        .category-card .img {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        .category-card h3 { padding: 1rem; text-align: center; color: #333; }
+        
+        .testimonials {
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .testimonials h2 { text-align: center; margin-bottom: 2rem; font-size: 2rem; }
+        .testimonial {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+        .testimonial p { margin-bottom: 0.5rem; }
+        .testimonial .author { color: #667eea; font-weight: 600; }
+        .testimonial .rating { color: #ffc107; }
+        
+        .sell-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        .sell-section h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .sell-section p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem; }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        footer a { color: #667eea; text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .hero h2 { font-size: 1.5rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎴 CardVault</h1>
+        <p>The Ultimate Marketplace for Collectible Trading Cards</p>
+    </header>
+    
+    <nav>
+        <a href="#buy">Buy Cards</a>
+        <a href="#sell">Sell Cards</a>
+        <a href="#categories">Shop by Type</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    
+    <section class="hero">
+        <h2>Buy & Sell Collectible Trading Cards</h2>
+        <p>Trusted by collectors worldwide. Secure transactions, fair prices, fast shipping. Whether you're looking for rare Pokémon cards, Magic: The Gathering staples, or Yu-Gi-Oh grails, we've got you covered.</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="alert('Coming soon! Sign up to be notified.')">Start Buying</button>
+            <button class="btn btn-secondary" onclick="alert('Coming soon! List your cards.')">Start Selling</button>
+        </div>
+    </section>
+    
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>Verified Sellers</h3>
+            <p>All sellers are vetted. Buy with confidence knowing your cards are authentic.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Fast Shipping</h3>
+            <p>Orders ship within 24 hours. Insured and tracked to your door.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Fair Prices</h3>
+            <p>Market-competitive pricing. Get the best deal on every card.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Payments</h3>
+            <p>Safe checkout. Multiple payment methods. Buyer protection guaranteed.</p>
+        </div>
+    </section>
+    
+    <section class="categories">
+        <h2>Shop by Card Type</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="img">🔴</div>
+                <h3>Pokémon Cards</h3>
+            </div>
+            <div class="category-card">
+                <div class="img">⚡</div>
+                <h3>Magic: The Gathering</h3>
+            </div>
+            <div class="category-card">
+                <div class="img">🌙</div>
+                <h3>Yu-Gi-Oh!</h3>
+            </div>
+            <div class="category-card">
+                <div class="img">⚔️</div>
+                <h3>Sports Cards</h3>
+            </div>
+            <div class="category-card">
+                <div class="img">👑</div>
+                <h3>One Piece TCG</h3>
+            </div>
+            <div class="category-card">
+                <div class="img">🎭</div>
+                <h3>Other CCGs</h3>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials">
+        <h2>What Collectors Say</h2>
+        <div class="testimonial">
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p>"Found a mint Charizard for a fair price. Arrived perfectly. Will definitely buy again!"</p>
+            <div class="author">— Sarah M., Pokémon Collector</div>
+        </div>
+        <div class="testimonial">
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p>"Great selection of vintage Magic cards. Seller was responsive and shipped fast."</p>
+            <div class="author">— James K., MTG Player</div>
+        </div>
+        <div class="testimonial">
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p>"Sold my collection here and got better prices than local shops. Highly recommend!"</p>
+            <div class="author">— Mike L., Card Dealer</div>
+        </div>
+    </section>
+    
+    <section class="sell-section" id="sell">
+        <h2>Ready to Sell Your Cards?</h2>
+        <p>Get fair market value for your collection. List for free, ship when sold, get paid fast.</p>
+        <button class="btn btn-secondary" style="border-color: white; color: white;" onclick="alert('List your cards - coming soon!')">Sell Your Cards</button>
+    </section>
+    
+    <footer id="contact">
+        <p>&copy; 2026 CardVault. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a></p>
+        <p>Email: support@cardvault.local | Discord: <a href="#">CardVault Community</a></p>
+    </footer>
+</body>
+</html>
